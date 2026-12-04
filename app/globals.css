@@ -57,6 +57,12 @@
     cursor: none;
   }
 
+  /* Typing still needs the I-beam so visitors can see where the caret goes. */
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text;
+  }
+
   /* Data-person detail: figures line up in columns everywhere, always. */
   .font-mono,
   code,

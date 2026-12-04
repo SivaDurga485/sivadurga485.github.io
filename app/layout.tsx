@@ -22,10 +22,50 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '600'],
 })
 
+const SITE_URL = 'https://sivadurga485.github.io'
+const TITLE = 'Sivadurga Kondapalli — Power BI Developer & BI Engineer'
+const DESCRIPTION =
+  'Power BI Developer with 3 years of experience across Power BI, DAX, Power Query (M), SQL/T-SQL and Snowflake — paginated reports, semantic modeling, performance tuning and legacy-to-cloud migration.'
+
 export const metadata: Metadata = {
-  title: 'Sivadurga Kondapalli — Power BI Developer & BI Engineer',
-  description:
-    'Power BI Developer with 3 years of experience across Power BI, DAX, Power Query (M), SQL/T-SQL and Snowflake — paginated reports, semantic modeling, performance tuning and legacy-to-cloud migration.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  authors: [{ name: 'Sivadurga Kondapalli' }],
+  keywords: [
+    'Power BI Developer',
+    'BI Engineer',
+    'DAX',
+    'Power Query',
+    'SQL',
+    'Snowflake',
+    'Paginated Reports',
+    'Chennai',
+  ],
+  openGraph: {
+    type: 'profile',
+    url: '/',
+    siteName: 'Sivadurga Kondapalli',
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: 'en_IN',
+    images: [
+      {
+        /* Static PNG (rendered once from next/og) so Pages serves image/png. */
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/og-image.png'],
+  },
 }
 
 export default function RootLayout({

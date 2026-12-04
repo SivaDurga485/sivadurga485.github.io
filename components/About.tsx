@@ -17,7 +17,7 @@ const personalData = [
 const professionalData = [
   {
     title: '3 Years Experience',
-    desc: 'Power BI Developer at HCLTech, Chennai — Graduate Engineer Trainee since Dec 2023, Software Engineer since Jan 2025',
+    desc: 'Power BI Developer at HCLTech, Chennai — Graduate Engineer Trainee since Nov 2023, Software Engineer since Jan 2025',
   },
   {
     title: 'Core Skills',
@@ -45,29 +45,29 @@ const certifications = [
  * so the roadmap is positioned on a real time axis rather than by eye. */
 const journeyItems: TimelineItem[] = [
   {
-    period: 'Aug 2019 – May 2023',
+    period: 'Aug 2019 – Apr 2023',
     title: 'B.Tech, Electronics & Communication Engineering',
     subtitle: 'Narasaraopeta Engineering College, Andhra Pradesh',
     type: 'education',
     start: '2019-08',
-    end: '2023-05',
+    end: '2023-04',
   },
   {
-    period: 'Dec 2023',
+    period: 'Nov 2023',
     title: 'Joined HCLTech as Graduate Engineer Trainee',
     subtitle: 'Chennai, India',
     type: 'milestone',
     highlight: true,
-    start: '2023-12',
+    start: '2023-11',
   },
   {
-    period: 'Dec 2023 – Dec 2024',
+    period: 'Nov 2023 – Dec 2024',
     title: 'Graduate Engineer Trainee',
     subtitle: 'HCLTech, Chennai',
     description:
       'Migrated legacy SSMS and Excel-based reports to Power BI, Snowflake and semantic models, and optimized SQL with views, CTEs and stored procedures.',
     type: 'work',
-    start: '2023-12',
+    start: '2023-11',
     end: '2024-12',
   },
   {

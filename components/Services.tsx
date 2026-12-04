@@ -11,37 +11,37 @@ const services = [
     icon: FiBarChart,
     title: 'Power BI Dashboards',
     description:
-      'Custom interactive dashboards tailored to your business needs with real-time data visualization and insights.',
+      'Interactive dashboards with dynamic parameters, drill-through and Row-Level Security, built on a clean star-schema semantic model.',
   },
   {
     icon: FiDatabase,
-    title: 'Data Analysis',
+    title: 'Paginated Reports',
     description:
-      'Deep dive into your data to uncover patterns, trends, and actionable insights that drive business decisions.',
+      'Pixel-perfect SSRS / Report Builder reports, including migrating legacy reports to Snowflake with full functional parity.',
   },
   {
     icon: FiZap,
     title: 'Dashboard Optimization',
     description:
-      'Performance tuning and optimization for existing dashboards, reducing load times and improving user experience.',
+      'DAX and query-level tuning for slow reports. Cut visual load times by up to 95% in production (~60s down to 2-3s).',
   },
   {
     icon: FiTrendingUp,
-    title: 'SQL Reporting',
+    title: 'SQL & Snowflake',
     description:
-      'Build robust, efficient SQL queries and reports that provide accurate data for strategic planning.',
+      'T-SQL and Snowflake views, CTEs and stored procedures, plus data validation and reconciliation across source, warehouse and model.',
   },
   {
     icon: FiBriefcase,
-    title: 'Automation Scripts',
+    title: 'Automation',
     description:
-      'Develop custom Python scripts to automate repetitive tasks, save time, and improve efficiency.',
+      'Python and Power Automate for the repetitive work: SQL dialect conversion, report comparison testing, scheduled delivery and refresh alerts.',
   },
   {
     icon: FiGitBranch,
-    title: 'BI Solutions',
+    title: 'End-to-End BI Delivery',
     description:
-      'End-to-end business intelligence solutions from data modeling to dashboard deployment and maintenance.',
+      'From requirements and data modeling through deployment pipelines, governance fixes and root-cause analysis in production.',
   },
 ]
 
@@ -51,8 +51,8 @@ export default function Services() {
       <SectionHeading
         index="05"
         label="Services"
-        title="What I Offer"
-        subtitle="Comprehensive data solutions tailored to your business needs"
+        title="What I Bring"
+        subtitle="The work I do day to day, with the results to show for it"
         centered={false}
       />
 
@@ -109,10 +109,10 @@ export default function Services() {
         <div className="grid grid-cols-1 items-center gap-y-6 p-5 sm:p-7 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-8">
             <h3 className="font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-fg md:text-2xl">
-              Available for Freelance &amp; Part-time Opportunities
+              Open to Full-time Power BI &amp; BI Engineer Roles
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-dim md:text-base">
-              Let&apos;s collaborate and bring your data vision to life. Get in touch today!
+              Based in Chennai and open to roles across India, including Hyderabad and Bengaluru. Freelance Power BI work welcome too.
             </p>
           </div>
 

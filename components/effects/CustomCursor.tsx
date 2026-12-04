@@ -21,9 +21,14 @@ export default function CustomCursor() {
   }, [isDesktop])
 
   useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth > 768)
+    // A real mouse (not touch, not a stylus-only tablet) and no reduced-motion
+    // preference. Width alone would hide the pointer on iPads and touch laptops.
+    const query = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 769px)'
+    )
+    const checkDesktop = () => setIsDesktop(query.matches)
     checkDesktop()
-    window.addEventListener('resize', checkDesktop)
+    query.addEventListener('change', checkDesktop)
 
     const handleMouseMove = (e: MouseEvent) => {
       cursorX.set(e.clientX)
@@ -42,7 +47,7 @@ export default function CustomCursor() {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('mouseover', handleMouseOver)
-      window.removeEventListener('resize', checkDesktop)
+      query.removeEventListener('change', checkDesktop)
     }
   }, [cursorX, cursorY])
 

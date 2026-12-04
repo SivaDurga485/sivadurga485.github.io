@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 
 export interface TimelineItem {
@@ -22,24 +22,48 @@ interface TimelineProps {
 
 /* --- Shared time axis -------------------------------------------------------
  * Every Gantt bar is positioned against this one window, so a bar sitting
- * further right genuinely means "later". Extend WINDOW_END as time passes.
+ * further right genuinely means "later". The window ends at the visitor's
+ * current month, so "Present" durations never go stale. The fallback is only
+ * what the static HTML carries before hydration; keep it roughly current.
  * -------------------------------------------------------------------------- */
 const WINDOW_START = '2019-08'
-const WINDOW_END = '2026-09'
+const FALLBACK_WINDOW_END = '2026-12'
 
 const toMonths = (value: string) => {
   const [year, month] = value.split('-').map(Number)
   return year * 12 + (month - 1)
 }
 
-const AXIS_START = toMonths(WINDOW_START)
-const AXIS_SPAN = toMonths(WINDOW_END) - AXIS_START
+type Axis = {
+  end: string
+  start: number
+  span: number
+  ticks: { year: number; offset: number }[]
+}
 
-const AXIS_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026]
-const AXIS_TICKS = AXIS_YEARS.map((year) => ({
-  year,
-  offset: (toMonths(`${year}-01`) - AXIS_START) / AXIS_SPAN,
-})).filter((tick) => tick.offset > 0 && tick.offset < 1)
+function buildAxis(end: string): Axis {
+  const start = toMonths(WINDOW_START)
+  const span = toMonths(end) - start
+  const firstYear = Number(WINDOW_START.slice(0, 4)) + 1
+  const lastYear = Number(end.slice(0, 4))
+  const ticks = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => {
+    const year = firstYear + i
+    return { year, offset: (toMonths(`${year}-01`) - start) / span }
+  }).filter((tick) => tick.offset > 0 && tick.offset < 1)
+  return { end, start, span, ticks }
+}
+
+/** Current month as `YYYY-MM`, read after mount so the prerendered HTML and
+ * the first client render agree (no hydration mismatch). */
+function useAxis(): Axis {
+  const [end, setEnd] = useState(FALLBACK_WINDOW_END)
+  useEffect(() => {
+    const now = new Date()
+    const current = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+    if (toMonths(current) > toMonths(FALLBACK_WINDOW_END)) setEnd(current)
+  }, [])
+  return useMemo(() => buildAxis(end), [end])
+}
 
 type MarkerSpec = {
   shape: 'square' | 'square-hollow' | 'diamond' | 'diamond-hollow' | 'circle-hollow'
@@ -80,13 +104,13 @@ function Marker({
   return <span aria-hidden className={`${byShape[shape]} ${className}`} />
 }
 
-function Legend() {
+function Legend({ axis }: { axis: Axis }) {
   return (
     <div className="mb-10 border border-rule bg-panel md:mb-14">
       <div className="flex items-center justify-between gap-4 border-b border-rule px-4 py-2.5">
         <span className="meta text-dim">Timeline · Axis</span>
         <span className="meta">
-          {WINDOW_START.slice(0, 4)} → {WINDOW_END.slice(0, 4)}
+          {WINDOW_START.slice(0, 4)} → {axis.end.slice(0, 4)}
         </span>
       </div>
       <ul className="flex flex-wrap items-center gap-x-6 gap-y-2.5 px-4 py-3">
@@ -102,21 +126,28 @@ function Legend() {
 }
 
 /** Proportional duration bar — the Gantt row inside each entry. */
-function GanttBar({ item, active }: { item: TimelineItem; active: boolean }) {
+function GanttBar({
+  item,
+  active,
+  axis,
+}: {
+  item: TimelineItem
+  active: boolean
+  axis: Axis
+}) {
   const prefersReducedMotion = useReducedMotion()
   if (!item.start) return null
 
   const startMonth = toMonths(item.start)
   const endMonth = toMonths(
-    item.end === 'present' ? WINDOW_END : item.end ?? item.start
+    item.end === 'present' ? axis.end : item.end ?? item.start
   )
 
   const clamp01 = (n: number) => Math.min(Math.max(n, 0), 1)
-  // Clamped so an entry dated past WINDOW_END can never render outside the
-  // track — extend WINDOW_END as time passes rather than relying on this.
-  const offset = clamp01((startMonth - AXIS_START) / AXIS_SPAN)
+  // Clamped so an entry dated past the axis end can never render outside the track.
+  const offset = clamp01((startMonth - axis.start) / axis.span)
   const width = Math.min(
-    Math.max((endMonth - startMonth) / AXIS_SPAN, 0.014),
+    Math.max((endMonth - startMonth) / axis.span, 0.014),
     1 - offset
   )
   const months = endMonth - startMonth + 1
@@ -126,7 +157,7 @@ function GanttBar({ item, active }: { item: TimelineItem; active: boolean }) {
   return (
     <div className="mt-4">
       <div className="relative h-1.5 w-full bg-tile" role="presentation">
-        {AXIS_TICKS.map((tick) => (
+        {axis.ticks.map((tick) => (
           <span
             key={tick.year}
             aria-hidden
@@ -160,6 +191,7 @@ function GanttBar({ item, active }: { item: TimelineItem; active: boolean }) {
 }
 
 export default function Timeline({ items }: TimelineProps) {
+  const axis = useAxis()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion()
@@ -181,7 +213,7 @@ export default function Timeline({ items }: TimelineProps) {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <Legend />
+      <Legend axis={axis} />
 
       <div ref={trackRef} className="relative">
         {/* Spine — hairline base with a scroll-driven accent fill */}
@@ -257,7 +289,7 @@ export default function Timeline({ items }: TimelineProps) {
                       </p>
                     )}
 
-                    <GanttBar item={item} active={isActive} />
+                    <GanttBar item={item} active={isActive} axis={axis} />
                   </div>
                 </div>
 

@@ -58,8 +58,8 @@ const contactLinks = [
   {
     icon: FiMapPin,
     label: 'Location',
-    href: 'https://www.google.com/maps/search/Kurichedu,+Andhra+Pradesh,+India',
-    value: 'Kurichedu, Andhra Pradesh, India',
+    href: 'https://www.google.com/maps/search/Chennai,+Tamil+Nadu,+India',
+    value: 'Chennai, Tamil Nadu, India',
   },
 ]
 

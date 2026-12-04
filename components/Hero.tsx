@@ -48,7 +48,7 @@ export default function Hero() {
                 aria-hidden
                 className="inline-block h-1.5 w-1.5 shrink-0 bg-signal"
               />
-              Available for opportunities
+              Open to full-time roles
             </span>
           </motion.div>
 

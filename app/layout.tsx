@@ -68,6 +68,56 @@ export const metadata: Metadata = {
   },
 }
 
+/* Tells search engines this page is about a person, and which profiles are the same person. */
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sivadurga485.github.io/#website",
+      "url": "https://sivadurga485.github.io/",
+      "name": "Sivadurga Kondapalli",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://sivadurga485.github.io/#profile",
+      "url": "https://sivadurga485.github.io/",
+      "isPartOf": {
+        "@id": "https://sivadurga485.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://sivadurga485.github.io/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sivadurga485.github.io/#person",
+      "name": "Sivadurga Kondapalli",
+      "alternateName": "Siva Durga Kondapalli",
+      "url": "https://sivadurga485.github.io/",
+      "jobTitle": "Power BI Developer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chennai",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "SQL",
+        "Snowflake",
+        "Paginated Reports"
+      ],
+      "sameAs": [
+        "https://linkedin.com/in/siva-durga-kondapalli",
+        "https://github.com/SivaDurga485"
+      ]
+    }
+  ]
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -79,6 +129,10 @@ export default function RootLayout({
         className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} font-sans antialiased bg-ink text-fg`}
       >
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </body>
     </html>
   )
